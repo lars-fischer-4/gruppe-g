@@ -385,6 +385,15 @@ automatische-einkaufsliste/
 
 > 🚧 Nachnamen ergänzen, falls gewünscht.
 
+## 🤖 Einsatz von KI
+
+Gemäss den Projektrichtlinien setzen wir KI nur unterstützend ein:
+
+- beim Aufbau und Formulieren dieses README
+- zum Verständnis einzelner Code-Teile, z. B. für Erklärungen und bei Fehlersuche
+
+Den Programmcode schreiben wir selbst. Wir verstehen den Code und können ihn erklären.
+
 ## 📝 Lizenz
 
 Dieses Projekt ist ausschliesslich für **Lehrzwecke** im Modul Grundlagen Programmieren entstanden.
