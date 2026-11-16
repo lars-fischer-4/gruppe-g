@@ -1,0 +1,4 @@
+"""
+Eingaben validieren TODO validierungsmethoden
+
+"""
