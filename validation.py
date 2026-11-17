@@ -5,6 +5,7 @@ Eingaben validieren
  
 import math
  
+CANCEL = "x"
  
  
 def check_int(text, label, minimum):
@@ -44,4 +45,43 @@ def check_text(text, label):
     return text
  
  
- 
+ def is_cancel(text):
+     """Return True if the user wants to cancel the current input."""
+     return text.strip().lower() == CANCEL
+  
+  
+ def ask_int(prompt, label, minimum):
+     """Ask until a whole number >= minimum is entered. None means cancel."""
+     while True:
+         text = input(prompt)
+         if is_cancel(text):
+             return None
+         try:
+             return check_int(text, label, minimum)
+         except ValueError as error:
+             print(error)
+  
+  
+ def ask_price(prompt, label="Preis"):
+     """Ask until a valid price is entered. None means cancel."""
+     while True:
+         text = input(prompt)
+         if is_cancel(text):
+             return None
+         try:
+             return check_price(text, label)
+         except ValueError as error:
+             print(error)
+  
+  
+ def ask_text(prompt, label):
+     """Ask until a valid text is entered. None means cancel."""
+     while True:
+         text = input(prompt)
+         if is_cancel(text):
+             return None
+         try:
+             return check_text(text, label)
+         except ValueError as error:
+             print(error)
+  
