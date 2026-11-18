@@ -6,12 +6,15 @@ seine Mindestmenge, erscheint es auf der Einkaufsliste.
 """
  
 import menu
+import storage
 
 
 def main():
     """Start the program and show the main menu."""
     print("=== Automatische Einkaufsliste ===")
-    products = []  # TODO: load_stock() 
+    products = storage.load_stock()
+    if products is None:
+        return 
     try:
         menu.run_menu(products)
     except (KeyboardInterrupt, EOFError):
@@ -23,4 +26,3 @@ def main():
  
 if __name__ == "__main__":
     main()
- 
