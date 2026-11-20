@@ -1,5 +1,7 @@
 """Einkaufsliste anzeigen, abschliessen und exportieren (Stories 1.x)."""
 
+from validation import is_cancel
+
 NOTHING_TO_BUY = "Nichts nachzukaufen."
 
 def get_shopping_items(products):
@@ -64,11 +66,57 @@ def show_shopping_list(products):
     print("=== Einkaufsliste ===")
     for line in build_shopping_lines(items):
         print(line)
+
+
+def parse_selection(text, count):
+    """Return the chosen list numbers (1-based) or raise ValueError.
+
+    Accepts "alle" or numbers separated by commas, e.g. "1,3".
+    """
+    text = text.strip().lower()
+    if text == "alle":
+        return list(range(1, count + 1))
+    numbers = []
+    for part in text.split(","):
+        part = part.strip()
+        if not part.isdigit():
+            raise ValueError(f"«{part}» ist keine gültige Nummer.")
+        number = int(part)
+        if number < 1 or number > count:
+            raise ValueError(f"Nummer {number} ist nicht in der Liste (1 bis {count}).")
+        if number not in numbers:
+            numbers.append(number)
+    return numbers
  
  
 def complete_purchase(products):
     """Confirm the bought products (Story 1.2)."""
-    print("TODO: Einkauf abschliessen")
+    items = get_shopping_items(products)
+    if not items:
+        print(NOTHING_TO_BUY)
+        return
+
+    print("=== Einkauf abschliessen ===")
+    for line in build_shopping_lines(items, numbered=True):
+        print(line)
+
+    while True:
+        text = input("Gekaufte Nummern (z. B. 1,3 oder alle, x = Abbrechen): ")
+        if is_cancel(text):
+            return
+        try:
+            numbers = parse_selection(text, len(items))
+        except ValueError as error:
+            print(error)
+            continue
+        break
+
+    summary = []
+    for number in sorted(numbers):
+        product = items[number - 1]
+        product["menge"] += product["nachkaufmenge"]
+        summary.append(f"{product['name']} +{product['nachkaufmenge']}")
+    print("Aufgefüllt: " + ", ".join(summary) + ".")
  
  
 def export_shopping_list(products):
