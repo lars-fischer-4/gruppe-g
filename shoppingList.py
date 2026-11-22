@@ -2,7 +2,9 @@
 
 from validation import is_cancel
 
+SHOPPING_FILE = "einkaufsliste.txt"
 NOTHING_TO_BUY = "Nichts nachzukaufen."
+
 
 def get_shopping_items(products):
     """Return the products to buy, sorted by store and name (Story 1.1).
@@ -87,8 +89,8 @@ def parse_selection(text, count):
         if number not in numbers:
             numbers.append(number)
     return numbers
- 
- 
+
+
 def complete_purchase(products):
     """Confirm the bought products (Story 1.2)."""
     items = get_shopping_items(products)
@@ -117,9 +119,20 @@ def complete_purchase(products):
         product["menge"] += product["nachkaufmenge"]
         summary.append(f"{product['name']} +{product['nachkaufmenge']}")
     print("Aufgefüllt: " + ", ".join(summary) + ".")
- 
- 
+
+
 def export_shopping_list(products):
     """Export the shopping list to einkaufsliste.txt (Story 1.3)."""
-    print("TODO: Einkaufsliste exportieren")
- 
+    items = get_shopping_items(products)
+    if not items:
+        print(NOTHING_TO_BUY)
+        return
+    lines = build_shopping_lines(items)
+    try:
+        with open(SHOPPING_FILE, "w", encoding="utf-8") as file:
+            file.write("Einkaufsliste\n\n")
+            file.write("\n".join(lines) + "\n")
+    except OSError:
+        print(f"Fehler: {SHOPPING_FILE} kann nicht geschrieben werden.")
+        return
+    print(f"Einkaufsliste gespeichert in {SHOPPING_FILE}")
