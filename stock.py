@@ -64,6 +64,7 @@ def search_stock(products):
         print("Die Eingabe darf nicht leer sein.")
 
     if mode == "1":
+        # Teilstring: «ei» findet Eier und Reis.
         hits = [p for p in products if term in p["name"].lower()]
     else:
         hits = [p for p in products if p["bezugsort"].lower() == term]
@@ -96,17 +97,94 @@ def select_product(products):
 
 def add_product(products):
     """Add a new product (Story 3.3)."""
-    print("TODO: Neues Produkt hinzufügen")
+    print("Neues Produkt (x = Abbrechen)")
+    while True:
+        name = ask_text("Name: ", "Name")
+        if name is None:
+            return
+        if find_product(products, name) is not None:
+            print(f"{name} existiert schon im Bestand.")
+            continue
+        break
+
+    menge = ask_int("Menge: ", "Menge", 0)
+    if menge is None:
+        return
+    mindestmenge = ask_int("Mindestmenge: ", "Mindestmenge", 1)
+    if mindestmenge is None:
+        return
+    nachkaufmenge = ask_int("Nachkaufmenge: ", "Nachkaufmenge", 1)
+    if nachkaufmenge is None:
+        return
+    preis = ask_price("Preis in CHF (z. B. 1.75): ")
+    if preis is None:
+        return
+    bezugsort = ask_text("Bezugsort: ", "Bezugsort")
+    if bezugsort is None:
+        return
+
+    products.append({
+        "name": name,
+        "menge": menge,
+        "mindestmenge": mindestmenge,
+        "nachkaufmenge": nachkaufmenge,
+        "preis": preis,
+        "bezugsort": bezugsort,
+    })
+    print(f"{name} wurde hinzugefügt.")
+    if menge < mindestmenge:
+        print(f"{name} steht auf der Einkaufsliste.")
 
 
 def consume_product(products):
     """Reduce the quantity of a product (Story 3.1)."""
-    print("TODO: Produkt verbrauchen")
+    product = select_product(products)
+    if product is None:
+        return
+
+    while True:
+        amount = ask_int("Verbrauchte Menge (x = Abbrechen): ", "Menge", 1)
+        if amount is None:
+            return
+        if amount > product["menge"]:
+            print(f"Es sind nur {product['menge']} {product['name']} vorhanden.")
+            continue
+        break
+
+    product["menge"] -= amount
+    print(f"{product['name']}: neue Menge {product['menge']}.")
+    if product["menge"] < product["mindestmenge"]:
+        print(f"{product['name']} steht jetzt auf der Einkaufsliste.")
 
 
 def refill_or_delete_product(products):
     """Refill or delete a product (Story 3.2)."""
-    print("TODO: Produkt auffüllen / löschen")
+    product = select_product(products)
+    if product is None:
+        return
+
+    while True:
+        print("1 Auffüllen, 2 Löschen (x = Abbrechen)")
+        action = input("Auswahl: ").strip()
+        if is_cancel(action):
+            return
+        if action in ("1", "2"):
+            break
+        print("Ungültige Auswahl.")
+
+    if action == "1":
+        amount = ask_int("Aufgefüllte Menge (x = Abbrechen): ", "Menge", 1)
+        if amount is None:
+            return
+        product["menge"] += amount
+        print(f"{product['name']}: neue Menge {product['menge']}.")
+    else:
+        answer = input(f"{product['name']} wirklich löschen? j/n: ").strip().lower()
+        if answer == "j":
+            products.remove(product)
+            print(f"{product['name']} wurde gelöscht.")
+        else:
+            print("Nicht gelöscht.")
 
 
 def edit_product(products):
