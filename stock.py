@@ -64,7 +64,7 @@ def search_stock(products):
         print("Die Eingabe darf nicht leer sein.")
 
     if mode == "1":
-        # Teilstring: «ei» findet Eier und Reis.
+        # Teilstring suchen, nicht nur exakte Übereinstimmung.
         hits = [p for p in products if term in p["name"].lower()]
     else:
         hits = [p for p in products if p["bezugsort"].lower() == term]
@@ -189,4 +189,33 @@ def refill_or_delete_product(products):
 
 def edit_product(products):
     """Edit a product (Stories 4.1 - 4.3)."""
-    print("TODO: Produkt bearbeiten")
+    product = select_product(products)
+    if product is None:
+        return
+
+    while True:
+        print("Eigenschaft: 1 Mindestmenge, 2 Nachkaufmenge, 3 Preis, 4 Bezugsort (x = Abbrechen)")
+        choice = input("Auswahl: ").strip()
+        if is_cancel(choice):
+            return
+        if choice in ("1", "2", "3", "4"):
+            break
+        print("Ungültige Auswahl.")
+
+    if choice == "1":
+        value = ask_int("Neue Mindestmenge: ", "Mindestmenge", 1)
+        key = "mindestmenge"
+    elif choice == "2":
+        value = ask_int("Neue Nachkaufmenge: ", "Nachkaufmenge", 1)
+        key = "nachkaufmenge"
+    elif choice == "3":
+        value = ask_price("Neuer Preis in CHF (z. B. 0.60): ")
+        key = "preis"
+    else:
+        value = ask_text("Neuer Bezugsort: ", "Bezugsort")
+        key = "bezugsort"
+
+    if value is None:
+        return
+    product[key] = value
+    print(f"{product['name']} wurde geändert.")
