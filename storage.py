@@ -73,9 +73,33 @@ def load_stock():
     else:
         print(f"{len(products)} Produkte geladen")
     return products
- 
- 
+
+
+def save_stock(products):
+    """Write all products to STOCK_FILE (Story 5.4). Return True on success."""
+    try:
+        with open(STOCK_FILE, "w", encoding="utf-8", newline="") as file:
+            writer = csv.writer(file, delimiter=";")
+            writer.writerow(COLUMNS)
+            for product in products:
+                writer.writerow([
+                    product["name"],
+                    product["menge"],
+                    product["mindestmenge"],
+                    product["nachkaufmenge"],
+                    f"{product['preis']:.2f}",
+                    product["bezugsort"],
+                ])
+    except OSError:
+        print(f"Fehler: {STOCK_FILE} kann nicht gespeichert werden.")
+        return False
+    if len(products) == 1:
+        print("1 Produkt gespeichert")
+    else:
+        print(f"{len(products)} Produkte gespeichert")
+    return 
+
+
 def import_csv(products):
     """Import products from a CSV file"""
     print("TODO: CSV importieren")
- 
