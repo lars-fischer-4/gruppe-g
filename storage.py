@@ -3,7 +3,7 @@
  
 import csv
  
-from validation import check_int, check_price, check_text
+from validation import check_int, check_price, check_text, is_cancel
  
 STOCK_FILE = "bestand.csv"
  
@@ -73,8 +73,8 @@ def load_stock():
     else:
         print(f"{len(products)} Produkte geladen")
     return products
-
-
+ 
+ 
 def save_stock(products):
     """Write all products to STOCK_FILE (Story 5.4). Return True on success."""
     try:
@@ -97,9 +97,47 @@ def save_stock(products):
         print("1 Produkt gespeichert")
     else:
         print(f"{len(products)} Produkte gespeichert")
-    return 
+    return True
 
 
 def import_csv(products):
-    """Import products from a CSV file"""
-    print("TODO: CSV importieren")
+    """Import products from a CSV file (Story 5.2)."""
+    path = input("Pfad der CSV-Datei (x = Abbrechen): ").strip()
+    if is_cancel(path):
+        return
+
+    imported = 0
+    skipped = 0
+    try:
+        with open(path, "r", encoding="utf-8-sig", newline="") as file:
+            reader = csv.reader(file, delimiter=";")
+            header = next(reader, None)
+            if header is None or [column.strip().lower() for column in header] != COLUMNS:
+                print("Fehler: Die Spaltennamen stimmen nicht.")
+                print("Erwartet: " + ";".join(COLUMNS))
+                return
+
+            for line_number, row in enumerate(reader, start=2):
+                if not any(value.strip() for value in row):
+                    continue
+                try:
+                    product = parse_row(row)
+                except ValueError as error:
+                    print(f"Zeile {line_number}: {error}")
+                    skipped += 1
+                    continue
+                if find_product(products, product["name"]) is not None:
+                    print(f"Zeile {line_number}: {product['name']} existiert schon.")
+                    skipped += 1
+                    continue
+                products.append(product)
+                imported += 1
+    except FileNotFoundError:
+        print(f"Datei {path} wurde nicht gefunden.")
+        return
+    except (OSError, UnicodeDecodeError):
+        print(f"Fehler: {path} kann nicht gelesen werden.")
+        return
+
+    print(f"{imported} importiert, {skipped} übersprungen")
+ 
