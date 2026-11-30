@@ -28,13 +28,23 @@ def show_menu():
     print(f"{EXIT_CHOICE:>2}  Beenden")
  
  
+def exit_program(products):
+    """Save the stock. Return True if the program may exit (Story 5.4)."""
+    if storage.save_stock(products):
+        return True
+    answer = input("Trotzdem beenden? j/n: ").strip().lower()
+    return answer == "j"
+
+
 def run_menu(products):
     """Show the main menu until the user exits the program."""
     while True:
         show_menu()
         choice = input("Auswahl: ").strip()
         if choice == EXIT_CHOICE:
-            return
+            if exit_program(products):
+                return
+            continue
         for number, _, function in MENU_ITEMS:
             if choice == number:
                 print()
