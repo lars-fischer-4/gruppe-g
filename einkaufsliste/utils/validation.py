@@ -119,6 +119,17 @@ def ask_int(prompt, label, minimum, maximum=MAX_QUANTITY):
             print(error)
 
 
+def ask_yes_no(prompt):
+    """Ask until the answer is j/ja or n/nein. Return True for yes."""
+    while True:
+        answer = input(prompt).strip().lower()
+        if answer in ("j", "ja"):
+            return True
+        if answer in ("n", "nein"):
+            return False
+        print("Bitte j oder n eingeben.")
+
+
 def ask_price(prompt, label="Preis"):
     """Ask until a valid price is entered. Return None on cancel."""
     while True:

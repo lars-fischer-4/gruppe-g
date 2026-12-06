@@ -16,6 +16,8 @@ def run():
         # Ctrl+C or end of input: save anyway, so no change is lost.
         print()
         print("Programm abgebrochen. Bestand wird gespeichert.")
-        storage.save_stock(products)
+        if not storage.save_stock(products):
+            print("Achtung: Die letzten Änderungen wurden NICHT "
+                  "gespeichert.")
         return
     print("Auf Wiedersehen!")
