@@ -1,18 +1,16 @@
 # 🛒 Automatische Einkaufsliste (Console)
 
-> 🚧 Grundaufbau nach der PizzaRP-Vorlage. Abschnitte mit 🚧 sind noch offen und werden vor der Abgabe ergänzt oder entfernt.
-
 Kommandozeilen-App in Python für das Modul Grundlagen Programmieren (FHNW, HS26). Die App verwaltet den Vorrat eines Haushalts und erstellt daraus automatisch eine Einkaufsliste mit Kosten pro Laden.
 
 ## 📝 Analyse
 
 **Problem**
 
-> 🚧 Beschreibt in 2–3 Sätzen das Problem aus dem Alltag (WAS, nicht WIE). Hilfsfragen: Was geht heute schief, wenn man ohne App einkauft? Was vergisst man, was kauft man doppelt, was kostet es?
+In einem Haushalt merkt oft niemand rechtzeitig, dass ein Produkt zur Neige geht. Beim Einkaufen fehlt dann der Überblick: Man vergisst Dinge, kauft andere doppelt und weiss nicht, was der Einkauf in welchem Laden ungefähr kosten wird. Weil mehrere Personen Vorräte verbrauchen, ist nie ganz klar, was wirklich noch zu Hause ist.
 
 **Szenario**
 
-> 🚧 Beschreibt, wann und wie jemand die App benutzt. Hilfsfrage: Was passiert vom Verbrauch eines Produkts bis zum Abschluss des Einkaufs?
+Ein Haushaltsmitglied nimmt am Morgen die letzten zwei Packungen Milch aus dem Kühlschrank und trägt den Verbrauch in der App ein. Die Menge fällt unter die Mindestmenge, deshalb steht Milch sofort auf der Einkaufsliste. Vor dem Einkauf öffnet die Einkäuferin die Einkaufsliste: Sie sieht, was sie bei Coop und Migros kaufen muss und was das kostet, und exportiert die Liste in eine Textdatei für unterwegs. Nach dem Einkauf bestätigt sie die gekauften Produkte; der Bestand wird in einem Schritt aufgefüllt. Beim Beenden speichert die App alles in `bestand.csv`, sodass beim nächsten Start der aktuelle Stand wieder geladen wird.
 
 ### 👤 Rollen
 
@@ -26,7 +24,7 @@ Die Stories unterscheiden drei Rollen. Eine Person kann mehrere Rollen haben.
 
 ### 📖 User Stories
 
-Alle Preise sind in Schweizer Franken (CHF) und gelten pro Stück. Die Beispiele in den Akzeptanzkriterien verwenden diese Produkte aus `bestand.csv`:
+Alle Preise sind in Schweizer Franken (CHF) und gelten pro Stück. Die Beispiele in den Akzeptanzkriterien verwenden diese Produkte aus den Beispieldaten `data/beispiel_bestand.csv`:
 
 | Name | Menge | Mindestmenge | Nachkaufmenge | Preis | Bezugsort |
 |------|------:|-------------:|--------------:|------:|-----------|
@@ -77,9 +75,9 @@ Alle Preise sind in Schweizer Franken (CHF) und gelten pro Stück. Die Beispiele
 
 **Akzeptanzkriterien**
 
-- Die Einkaufsliste wird in die Datei «einkaufsliste.txt» geschrieben.
+- Die Einkaufsliste wird in die Datei «data/einkaufsliste.txt» geschrieben.
 - Die Datei enthält dieselben Angaben wie die Anzeige in 1.1: Einträge nach Bezugsort gruppiert, Zwischensummen und Gesamtkosten, z. B. Eier: 8 × CHF 0.55 = CHF 4.40.
-- Danach erscheint eine Bestätigung mit dem Dateinamen, z. B. «Einkaufsliste gespeichert in einkaufsliste.txt».
+- Danach erscheint eine Bestätigung mit dem Dateinamen, z. B. «Einkaufsliste gespeichert in data/einkaufsliste.txt».
 - Existiert die Datei schon, wird sie durch die aktuelle Einkaufsliste ersetzt.
 - Ist nichts nachzukaufen, wird keine Datei geschrieben und es erscheint «Nichts nachzukaufen.».
 - Kann die Datei nicht geschrieben werden, erscheint eine Fehlermeldung. Das Programm läuft weiter.
@@ -236,9 +234,9 @@ Die Stories 4.1 bis 4.3 haben denselben Ablauf zum Auswählen:
 
 **Akzeptanzkriterien**
 
-- Beim Start wird die Datei bestand.csv gelesen. Alle Produkte sind danach im Bestand.
+- Beim Start wird die Datei data/bestand.csv gelesen. Alle Produkte sind danach im Bestand.
 - Das Programm meldet die Anzahl, z. B. «5 Produkte geladen».
-- Existiert die Datei nicht, startet das Programm mit leerem Bestand und zeigt einen Hinweis.
+- Existiert die Datei nicht, startet das Programm mit leerem Bestand und zeigt einen Hinweis, wie die Beispieldaten importiert werden können.
 - Eine Zeile mit ungültigen Werten wird übersprungen, z. B. Brot;abc;2;2;3.20;Coop. Eine Meldung nennt die Zeilennummer. Die übrigen Zeilen werden geladen.
 - Stimmen die Spaltennamen in der ersten Zeile nicht, erscheint eine Fehlermeldung. Das Programm startet nicht und die Datei bleibt unverändert.
 
@@ -251,8 +249,9 @@ Die Stories 4.1 bis 4.3 haben denselben Ablauf zum Auswählen:
 **Akzeptanzkriterien**
 
 - Ich gebe den Pfad einer CSV-Datei ein. Die gültigen Zeilen werden dem Bestand hinzugefügt.
-- Die Datei hat die Spalten name;menge;mindestmenge;nachkaufmenge;preis;bezugsort, wie bestand.csv.
-- Ungültige Zeilen werden übersprungen. Die Meldung nennt Zeilennummer und Grund, z. B. «Zeile 3: Menge ist keine ganze Zahl».
+- Die Datei hat die Spalten name;quantity;min_quantity;refill_quantity;price;store, wie bestand.csv.
+- Ein relativer Pfad wird zuerst im aktuellen Ordner und dann im Projektordner gesucht, z. B. data/beispiel_bestand.csv.
+- Ungültige Zeilen werden übersprungen. Die Meldung nennt Zeilennummer und Grund, z. B. «Zeile 3 übersprungen: Menge ist keine ganze Zahl».
 - Ein Produkt, dessen Name schon im Bestand existiert, wird nicht überschrieben, sondern übersprungen.
 - Am Ende erscheint eine Zusammenfassung, z. B. «3 importiert, 2 übersprungen».
 - Wird die Datei nicht gefunden, erscheint eine Meldung. Das Programm läuft weiter.
@@ -268,7 +267,7 @@ Die Stories 4.1 bis 4.3 haben denselben Ablauf zum Auswählen:
 - Die Menge muss eine ganze Zahl ab 0 sein. 7 und 0 sind gültig, -3, 2.5 und abc nicht.
 - Mindestmenge und Nachkaufmenge müssen ganze Zahlen ab 1 sein. 8 ist gültig, 0 nicht.
 - Beim Verbrauchen und Auffüllen muss die Menge mindestens 1 sein.
-- Der Preis muss eine Zahl ab 0 sein, mit Punkt als Dezimaltrennzeichen. 1.75 und 0 sind gültig, -1.50, 1,75 und gratis nicht.
+- Der Preis muss eine Zahl ab 0 sein, mit Punkt als Dezimaltrennzeichen und höchstens zwei Nachkommastellen. 1.75 und 0 sind gültig, -1.50, 1,75, 1.999 und gratis nicht.
 - Name und Bezugsort dürfen nicht leer sein und kein Semikolon enthalten. Leerzeichen am Anfang und Ende werden entfernt.
 - Bei einer ungültigen Eingabe nennt die Meldung den Grund und die Frage wird erneut gestellt. Das gilt überall, wo Werte eingegeben werden.
 - Mit der Eingabe «x» wird eine laufende Eingabe abgebrochen. Es wird nichts geändert und das Hauptmenü erscheint.
@@ -284,7 +283,7 @@ Die Stories 4.1 bis 4.3 haben denselben Ablauf zum Auswählen:
 **Akzeptanzkriterien**
 
 - Der Menüpunkt 0 «Beenden» schliesst das Programm.
-- Vorher werden alle Produkte in bestand.csv gespeichert. Eine Bestätigung erscheint, z. B. «5 Produkte gespeichert».
+- Vorher werden alle Produkte in data/bestand.csv gespeichert. Eine Bestätigung erscheint, z. B. «5 Produkte gespeichert».
 - Beim nächsten Start sind alle Änderungen noch vorhanden. Milch mit Menge 6 hat auch nach dem Neustart die Menge 6.
 - Ist der Bestand leer, enthält die Datei nur die Spaltennamen.
 - Kann nicht gespeichert werden, erscheint eine Fehlermeldung und das Programm fragt, ob es trotzdem beenden soll.
@@ -310,27 +309,111 @@ Alle Eingaben werden geprüft (Story 5.3). Bei einer ungültigen Eingabe erschei
 
 | Eingabe | Gültig | Ungültig |
 |---------|--------|----------|
-| Menge | ganze Zahl ab 0, z. B. `7`, `0` | `-3`, `2.5`, `abc` |
+| Menge | ganze Zahl von 0 bis 9999, z. B. `7`, `0` | `-3`, `2.5`, `+7`, `abc`, `10000` |
 | Mindestmenge, Nachkaufmenge | ganze Zahl ab 1, z. B. `8` | `0` |
-| Verbrauch, Auffüllen | ganze Zahl ab 1 | `0`, `-1` |
-| Preis | Zahl ab 0 mit Punkt, z. B. `1.75`, `0` | `-1.50`, `1,75`, `gratis` |
-| Name, Bezugsort | nicht leer, kein `;` | leere Eingabe |
+| Verbrauch | ganze Zahl von 1 bis zur vorhandenen Menge | `0`, `-1`, mehr als vorhanden |
+| Auffüllen | ganze Zahl ab 1 | `0`, `-1` |
+| Preis | Zahl von 0 bis 9999.99 mit Punkt, höchstens 2 Nachkommastellen, z. B. `1.75`, `0` | `-1.50`, `1,75`, `1.999`, `1e2`, `gratis` |
+| Name, Bezugsort | nicht leer, höchstens 40 Zeichen, kein `;`, keine Steuerzeichen | leere Eingabe, `Milch;Brot` |
+| Produktnummer | Nummer aus der angezeigten Tabelle | `0`, zu hohe Nummer |
+| Einkauf abschliessen | `alle` oder Nummern mit Komma, z. B. `1,3` | `0`, `1,,3`, `abc`, leere Eingabe |
 | Hauptmenü | `0` bis `10` | `11`, `abc` |
 
-> 🚧 Nach der Umsetzung: kurze Code-Ausschnitte der Validierung einfügen, wie in der PizzaRP-Vorlage.
+Die Prüfungen sind in `einkaufsliste/validation.py` zusammengefasst. Eine `check_*`-Funktion prüft einen Text und löst bei einem Fehler einen `ValueError` mit dem Grund aus:
+
+```python
+def check_int(text, label, minimum, maximum=MAX_QUANTITY):
+    """Return text as a whole number between minimum and maximum."""
+    text = text.strip()
+    negative = text.startswith("-")
+    digits = text[1:] if negative else text
+    # Only plain numbers like 7 or -3; int() would also accept "+7" or "1_000".
+    if not is_whole_number(digits):
+        raise ValueError(f"{label} ist keine ganze Zahl.")
+    value = -int(digits) if negative else int(digits)
+    if value < minimum:
+        raise ValueError(f"{label} muss mindestens {minimum} sein.")
+    if value > maximum:
+        raise ValueError(f"{label} darf höchstens {maximum} sein.")
+    return value
+```
+
+Die passende `ask_*`-Funktion fragt so lange nach, bis die Eingabe gültig ist. Mit `x` wird abgebrochen (Rückgabe `None`):
+
+```python
+def ask_int(prompt, label, minimum, maximum=MAX_QUANTITY):
+    """Ask until a whole number in the range is entered. Return None on cancel."""
+    while True:
+        text = input(prompt)
+        if is_cancel(text):
+            return None
+        try:
+            return check_int(text, label, minimum, maximum)
+        except ValueError as error:
+            print(error)
+```
+
+Dieselben `check_*`-Funktionen werden auch beim Laden von `bestand.csv` und beim CSV-Import verwendet. Ungültige Zeilen werden so mit Zeilennummer und Grund übersprungen.
 
 ### 3. Dateiverarbeitung
 
-- **Ein- und Ausgabedatei:** `bestand.csv` enthält alle Produkte. Sie wird beim Start gelesen (5.1) und beim Beenden geschrieben (5.4).
+- **Ein- und Ausgabedatei:** `data/bestand.csv` enthält alle Produkte. Sie wird beim Start gelesen (5.1) und beim Beenden geschrieben (5.4). Diese Datei ist lokal und wird nicht ins Repository übernommen (`.gitignore`).
+- **Beispieldaten:** `data/beispiel_bestand.csv` enthält die fünf Demo-Produkte. Beim ersten Start gibt es noch keine `bestand.csv`; die Beispieldaten werden über Menüpunkt 10 importiert.
   ```
-  name;menge;mindestmenge;nachkaufmenge;preis;bezugsort
+  name;quantity;min_quantity;refill_quantity;price;store
   Milch;2;3;6;1.75;Migros
   Brot;1;2;2;3.20;Coop
   ```
 - **Eingabedatei:** eine beliebige CSV-Datei im selben Format für den Import (5.2).
-- **Ausgabedatei:** `einkaufsliste.txt` enthält die exportierte Einkaufsliste, gruppiert nach Bezugsort mit Zwischensummen und Gesamtkosten (1.3).
+- **Ausgabedatei:** `data/einkaufsliste.txt` enthält die exportierte Einkaufsliste, gruppiert nach Bezugsort mit Zwischensummen und Gesamtkosten (1.3).
 
-> 🚧 Nach der Umsetzung: ein Beispiel von `einkaufsliste.txt` einfügen.
+Beispiel von `einkaufsliste.txt` mit den Beispieldaten:
+
+```text
+Einkaufsliste
+
+Coop
+  Brot: 2 × CHF 3.20 = CHF 6.40
+  Eier: 8 × CHF 0.55 = CHF 4.40
+  Zwischensumme: CHF 10.80
+
+Migros
+  Milch: 6 × CHF 1.75 = CHF 10.50
+  Zwischensumme: CHF 10.50
+
+Gesamtkosten: CHF 21.30
+```
+
+Fehler beim Lesen und Schreiben werden einzeln abgefangen, damit die Meldung den genauen Grund nennt:
+
+| Fehler | Meldung |
+|--------|---------|
+| `FileNotFoundError` | Datei nicht gefunden (beim Start: leerer Bestand mit Hinweis) |
+| `PermissionError` | Keine Berechtigung, evtl. schreibgeschützt oder in einem anderen Programm (z. B. Excel) geöffnet |
+| `UnicodeDecodeError` | Datei ist nicht als UTF-8 gespeichert |
+| `csv.Error` | Datei ist keine gültige CSV-Datei |
+| `HeaderError` (eigene Klasse) | Spaltennamen stimmen nicht |
+| `OSError` | übrige Lese- oder Schreibfehler, mit der Fehlerbeschreibung |
+
+Das Programm stürzt dabei nicht ab.
+
+#### Wo werden die Dateien angelegt?
+
+Alle Dateien liegen im Ordner `data/` des Projekts. Das Programm findet
+diesen Ordner selbst (relativ zum Programmcode). Es spielt deshalb keine
+Rolle, aus welchem Ordner du `main.py` startest.
+
+| Datei | Wann wird sie angelegt oder geändert? | Im Repository? |
+|-------|----------------------------------------|----------------|
+| `data/beispiel_bestand.csv` | Wird nie vom Programm verändert. Sie enthält die fünf Demo-Produkte. | ja |
+| `data/bestand.csv` | Wird beim **Beenden** (Menüpunkt 0, auch bei Ctrl+C) angelegt oder überschrieben. Beim nächsten Start wird sie gelesen. Beim allerersten Start gibt es sie noch nicht, das Programm startet dann mit leerem Bestand. | nein (`.gitignore`) |
+| `data/einkaufsliste.txt` | Wird bei **Menüpunkt 9** (Einkaufsliste exportieren) angelegt. Eine bestehende Datei wird ersetzt. Ist nichts nachzukaufen, wird keine Datei geschrieben. | nein (`.gitignore`) |
+| CSV-Datei für den Import | Wird nur gelesen (Menüpunkt 10) und nie verändert. Sie kann irgendwo liegen. Ein relativer Pfad wird zuerst im aktuellen Ordner, dann im Projektordner gesucht, z. B. `data/beispiel_bestand.csv`. | beliebig |
+
+Das heisst: Änderungen am Bestand gehen erst in `data/bestand.csv`, wenn das
+Programm über Menüpunkt 0 beendet wird. Ein einmal erzeugtes
+`data/bestand.csv` kann gelöscht werden, um mit einem leeren Bestand oder
+mit den Beispieldaten neu zu beginnen.
 
 ## ⚙️ Umsetzung
 
@@ -342,24 +425,76 @@ Alle Eingaben werden geprüft (Story 5.3). Bei einer ungültigen Eingabe erschei
 
 ### 📂 Repository-Struktur
 
-> 🚧 Anpassen, sobald die Dateien feststehen.
+```text
+gruppe-g/
+├── main.py                  # Einstiegspunkt: ruft nur app.run() auf
+├── einkaufsliste/           # Paket mit allen Modulen (jeder Ordner hat eine __init__.py)
+│   ├── __init__.py
+│   ├── app.py               # Programmablauf: laden, Menü, speichern (5.1, 5.4)
+│   ├── menu.py              # Hauptmenü und Beenden mit Speichern (5.0, 5.4)
+│   ├── storage.py           # CSV laden/speichern/importieren (5.1, 5.2, 5.4)
+│   ├── features/            # ein Modul pro Funktionsbereich
+│   │   ├── __init__.py
+│   │   ├── shopping_list.py # Einkaufsliste anzeigen, abschliessen, exportieren (1.1–1.3)
+│   │   └── stock.py         # Bestand anzeigen, suchen, hinzufügen, verbrauchen,
+│   │                        # auffüllen/löschen und bearbeiten (2.x, 3.x, 4.x)
+│   └── utils/               # Hilfsfunktionen ohne Fachlogik
+│       ├── __init__.py
+│       └── validation.py    # Eingaben prüfen und erneut fragen (5.3)
+├── data/
+│   ├── beispiel_bestand.csv # Demo-Daten (im Repository)
+│   ├── bestand.csv          # eigener Bestand (lokal, nicht im Repository)
+│   └── einkaufsliste.txt    # exportierte Einkaufsliste (lokal)
+└── README.md                # diese Dokumentation
+```
+
+Jedes Modul hat eine klar abgegrenzte Aufgabe: `features/` enthält die Funktionen der User Stories, `utils/` allgemeine Hilfen, `storage.py` den Dateizugriff. `main.py` hängt nur von `app.py` ab; Laden und Speichern sind in `storage.py` gekapselt. `menu.py` kennt nur die Funktionen der anderen Module und ruft sie über die Liste `MENU_ITEMS` auf. Alle Funktionen, die den Bestand verändern, bekommen die Produktliste als Parameter.
+
+### Programmstruktur und Ablauf
+
+`main.py` startet nur `app.run()`. Von dort läuft das Programm in drei Schritten:
 
 ```text
-automatische-einkaufsliste/
-├── main.py              # Hauptprogramm mit Hauptmenü
-├── bestand.csv          # gespeicherter Bestand (Ein- und Ausgabedatei)
-├── einkaufsliste.txt    # Beispiel einer exportierten Einkaufsliste
-├── docs/                # optional: Screenshots, Präsentation
-└── README.md            # diese Dokumentation
+main.py
+  └─ app.run()
+       1. storage.load_stock()      bestand.csv lesen (5.1)
+       2. menu.run_menu(products)   Hauptmenü, bis «0 Beenden» gewählt wird (5.0)
+            └─ ruft je nach Eingabe eine Funktion aus features/ oder storage.py auf
+       3. storage.save_stock()      beim Beenden speichern (5.4)
 ```
+
+Die Module hängen in einer Richtung voneinander ab. Tiefere Schichten kennen die höheren nicht:
+
+```text
+app ──► menu ──► features (stock, shopping_list) ──► storage ──► utils (validation)
+```
+
+- `utils/validation.py` kennt nur sich selbst und kann überall verwendet werden.
+- `storage.py` kennt den Dateiaufbau (Spalten, Pfade) und nutzt die Validierung zum Prüfen jeder Zeile.
+- `features/` enthält die Logik der User Stories. Jede Funktion bekommt die Produktliste als Parameter, es gibt keine globalen Variablen für den Bestand.
+- `menu.py` verbindet Menünummern mit Funktionen über die Liste `MENU_ITEMS`. Ein neuer Menüpunkt braucht dort nur eine neue Zeile.
 
 ### Datenstruktur
 
-> 🚧 Im Team festlegen und hier dokumentieren. Vorschlag: Ein Produkt ist ein Dictionary, der Bestand eine Liste davon.
+Ein Produkt ist ein **Dictionary** mit sechs Schlüsseln. Schlüssel, CSV-Spalten, Funktionsnamen und Kommentare sind einheitlich englisch; die Texte für die Benutzerinnen und Benutzer sind deutsch, der Bestand eine **Liste** solcher Dictionaries:
 
 ```python
-{"name": "Milch", "menge": 2, "mindestmenge": 3, "nachkaufmenge": 6, "preis": 1.75, "bezugsort": "Migros"}
+products = [
+    {"name": "Milch", "quantity": 2, "min_quantity": 3, "refill_quantity": 6, "price": 1.75, "store": "Migros"},
+    {"name": "Brot", "quantity": 1, "min_quantity": 2, "refill_quantity": 2, "price": 3.20, "store": "Coop"},
+]
 ```
+
+| Schlüssel | Typ | Bedeutung |
+|-----------|-----|-----------|
+| `name` | `str` | eindeutiger Produktname (Gross-/Kleinschreibung egal) |
+| `quantity` | `int` | Menge: aktuell vorhandene Menge (ab 0) |
+| `min_quantity` | `int` | Mindestmenge: unter diesem Wert kommt das Produkt auf die Einkaufsliste (ab 1) |
+| `refill_quantity` | `int` | Nachkaufmenge: Menge, die pro Einkauf gekauft wird (ab 1) |
+| `price` | `float` | Preis: Stückpreis in CHF, höchstens 2 Nachkommastellen |
+| `store` | `str` | Bezugsort: Laden, in dem das Produkt gekauft wird |
+
+Die Einkaufsliste wird nicht gespeichert, sondern jedes Mal aus dem Bestand berechnet (`quantity < min_quantity`). So ist sie immer aktuell.
 
 ### Programm starten
 
@@ -369,10 +504,82 @@ automatische-einkaufsliste/
    ```bash
    python3 main.py
    ```
+4. Beim ersten Start Menüpunkt **10** wählen und `data/beispiel_bestand.csv` eingeben, um die Beispieldaten zu laden.
 
 ### Verwendete Bibliotheken
 
-> 🚧 Nur Module aus der Standardbibliothek eintragen, die ihr tatsächlich verwendet (z. B. `os`), mit kurzer Begründung.
+| Modul | Verwendung |
+|-------|------------|
+| `csv` (Standardbibliothek) | Lesen und Schreiben von `bestand.csv` und Import-Dateien mit `;` als Trennzeichen. `csv.reader` und `csv.writer` kümmern sich um das korrekte Aufteilen der Zeilen. |
+| `pathlib` (Standardbibliothek) | Dateipfade relativ zum Projektordner bilden, damit `data/` gefunden wird, egal aus welchem Ordner das Programm gestartet wird. |
+
+Weitere Bibliotheken werden nicht benötigt.
+
+### Testfälle
+
+Diese Fälle haben wir vor der Abgabe von Hand geprüft:
+
+| Test | Erwartetes Ergebnis |
+|------|---------------------|
+| Normaler Start | Nach dem Import der Beispieldaten und Neustart: «5 Produkte geladen». |
+| Fehlende `bestand.csv` | Start mit leerem Bestand und Hinweis auf die Beispieldaten. |
+| Alte Datei mit deutschen Spaltennamen | Fehlermeldung mit den erwarteten Spaltennamen, Programm startet nicht. |
+| Ungültige Zeichenkodierung in `bestand.csv` | Fehlermeldung, Programm startet nicht, kein Absturz. |
+| Einkaufsliste | Milch, Brot und Eier erscheinen, Kaffee und Reis nicht. Gesamtkosten CHF 21.30. |
+| Einkauf abschliessen | Nur ausgewählte Nummern werden aufgefüllt. |
+| Ungültige Auswahl | `0`, zu hohe Nummer, Buchstaben und leere Eingabe werden abgelehnt. |
+| Verbrauch | Mehr als die vorhandene Menge wird abgelehnt, Bestand wird nie negativ. |
+| Doppelte Produkte | `milch` wird neben `Milch` nicht angelegt und nicht importiert. |
+| Preis | `1.999`, `1e2`, `1,75`, `-1` und `10000` werden abgelehnt. |
+| Ganze Zahlen | `+7`, `1_000`, `2.5` und `²` werden abgelehnt. |
+| CSV-Import | Gültige Zeilen werden importiert, ungültige und doppelte gezählt und übersprungen. |
+| Speichern und Neustart | Änderung bleibt nach Menüpunkt 0 und Neustart erhalten. |
+| Speicherfehler | Bei schreibgeschützter `bestand.csv` fragt das Programm «Trotzdem beenden? j/n», bei `n` läuft das Menü weiter. |
+| Abbruch mit Ctrl+C | Der Bestand wird trotzdem gespeichert. |
+
+## 🧭 Arbeitsweise und Standards
+
+### Ablauf im Team (Git und Pull Requests)
+
+- Der Branch `main` enthält den lauffähigen Stand. Es wird nicht direkt auf `main` gearbeitet.
+- Pro User Story (oder kleiner Gruppe von Stories) gibt es einen eigenen Branch, z. B. `export-to-txt`, `validierungen` oder `user-story-5-2`.
+- Ist eine Story fertig, wird ein **Pull Request** auf `main` geöffnet und nach dem Merge der Branch nicht weiterverwendet. Bisher sind so 12 Pull Requests entstanden.
+- Jede Person arbeitet an den Stories aus der Tabelle unter «Team und Beiträge», dadurch gibt es kaum Konflikte zwischen den Branches.
+- Commit-Nachrichten beschreiben kurz, was geändert wurde, z. B. «add saving in csv».
+- Vor dem Merge wird das Programm von Hand mit den Akzeptanzkriterien der Story ausprobiert (Testfälle weiter unten).
+
+### Code-Standards
+
+- **Docstring bei jeder Funktion und jedem Modul:** Eine Zeile sagt, was die Funktion macht und was sie zurückgibt, z. B. `"""Return text as a price from 0 to MAX_PRICE with max. 2 decimals."""`. Bei Funktionen mit Sonderfällen folgt eine kurze Erklärung. Die Docstrings verweisen auf die Story, z. B. `(Story 5.4)`. Aktuell haben alle 40 Funktionen und Klassen einen Docstring.
+- **Dokumentation mit `pydoc`:** Weil jede Funktion einen Docstring hat, kann die Dokumentation direkt angezeigt oder als HTML erzeugt werden:
+  ```bash
+  python3 -m pydoc einkaufsliste.utils.validation   # ein Modul im Terminal anzeigen
+  python3 -m pydoc -w einkaufsliste.storage         # HTML-Datei erzeugen
+  ```
+- **Sprache:** Eine klare Regel: *Was die Benutzerin oder der Benutzer sieht, ist deutsch. Alles im Code ist englisch.*
+
+  | Bereich | Sprache | Beispiel |
+  |---------|---------|----------|
+  | Menüs, Fragen, Meldungen, Fehlertexte, Tabellenüberschriften | Deutsch | `"Ungültige Auswahl."` |
+  | Funktions-, Variablen-, Parameter- und Klassennamen | Englisch | `get_shopping_items`, `min_quantity` |
+  | Dictionary-Schlüssel und CSV-Spalten | Englisch | `"refill_quantity"`, `name;quantity;min_quantity;...` |
+  | Kommentare und Docstrings | Englisch | `Return the products to buy` |
+  | Dateien, die in den User Stories vorgegeben sind | Deutsch | `bestand.csv`, `einkaufsliste.txt` |
+  | Python-Dateien und Unterordner | Englisch | `shopping_list.py`, `features/` |
+
+  Der Name der App («Automatische Einkaufsliste») und das Paket `einkaufsliste/` bleiben deutsch.
+- **Namen:** `snake_case` für Funktionen, Variablen und Dateien, `GROSSBUCHSTABEN` für Konstanten (z. B. `MAX_QUANTITY`). Bezeichner beschreiben, was sie enthalten oder tun (`find_product`, nicht `fp`).
+- **Kommentare:** Sie erklären das *Warum* bei kniffligen Stellen (z. B. warum `isdigit()` allein nicht reicht), nicht das Offensichtliche.
+- **PEP 8:** Wir halten uns an die wichtigsten Punkte des PEP-8-Styleguides: 4 Leerzeichen pro Einrückung (keine Tabs), höchstens 79 Zeichen pro Zeile und 72 Zeichen in Kommentaren und Docstrings, zwei Leerzeilen zwischen Funktionen, Imports am Dateianfang (Standardbibliothek vor eigenen Modulen, ein Import pro Zeile), `snake_case` und `GROSSBUCHSTABEN` für Konstanten, keine unnötigen Leerzeichen, spezifische Exceptions statt `except:` und `if __name__ == "__main__":` im Startskript. Jede Funktion macht eine Sache.
+- **Automatische Prüfung mit `pycodestyle`:** Der Code wird mit dem Werkzeug `pycodestyle` geprüft. Das Ergebnis ist ohne Meldungen:
+  ```bash
+  pip install pycodestyle
+  pycodestyle main.py einkaufsliste
+  ```
+  Die 72 Zeichen für Kommentare und Docstrings prüft `pycodestyle` nicht, diese Grenze haben wir mit einem kleinen Skript kontrolliert.
+- **Wiederverwendung:** Prüfungen stehen nur in `validation.py`. Dieselben `check_*`-Funktionen werden von der Eingabe, vom Laden und vom Import benutzt.
+- **Fehlerbehandlung:** Ungültige Eingaben lösen einen `ValueError` mit Begründung aus. Dateifehler werden einzeln abgefangen (`FileNotFoundError`, `PermissionError`, `UnicodeDecodeError`, `csv.Error`). Das Programm stürzt nicht ab.
+- **Standardbibliothek:** Es werden keine externen Bibliotheken verwendet.
 
 ## 👥 Team und Beiträge
 
@@ -383,14 +590,14 @@ automatische-einkaufsliste/
 | Timo | 2.1 Anzeigen im Terminal, 2.2 Bestand durchsuchen und filtern, 4.1 Mindest- und Nachkaufmenge, 4.2 Preis, 4.3 Bezugsort |
 | Maiu | 3.1 Produkt verbrauchen, 3.2 Produkt auffüllen / löschen, 3.3 Neues Produkt hinzufügen, 5.4 Programm beenden |
 
-> 🚧 Nachnamen ergänzen, falls gewünscht.
-
 ## 🤖 Einsatz von KI
 
 Gemäss den Projektrichtlinien setzen wir KI nur unterstützend ein:
 
 - beim Aufbau und Formulieren dieses README
 - zum Verständnis einzelner Code-Teile, z. B. für Erklärungen und bei Fehlersuche
+- beim Erfassen und Formulieren der Kommentare und Docstrings
+- beim Überprüfen der Codestandards: Der Code wurde mit KI-Unterstützung gegen die PEP-8-Regeln geprüft.
 
 Den Programmcode schreiben wir selbst. Wir verstehen den Code und können ihn erklären.
 

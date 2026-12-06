@@ -1,0 +1,11 @@
+name;quantity;min_quantity;refill_quantity;price;store
+Joghurt;0;4;8;0.85;Coop
+Butter;1;1;2;2.95;Migros
+Pasta;6;3;6;1.45;Migros
+Tomaten;2;3;4;3.60;Coop
+Käse;1;2;2;4.90;Migros
+Apfelsaft;3;2;6;1.95;Denner
+Bananen;5;6;6;2.20;Coop
+Waschmittel;1;1;1;12.90;Denner
+Toilettenpapier;4;8;16;0.55;Denner
+Zahnpasta;2;1;3;2.30;Migros
