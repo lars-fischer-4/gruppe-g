@@ -565,7 +565,7 @@ Diese Fälle haben wir vor der Abgabe von Hand geprüft:
 
 - Der Branch `main` enthält den lauffähigen Stand. Es wird nicht direkt auf `main` gearbeitet.
 - Pro User Story (oder kleiner Gruppe von Stories) gibt es einen eigenen Branch, z. B. `export-to-txt`, `validierungen` oder `user-story-5-2`.
-- Ist eine Story fertig, wird ein **Pull Request** auf `main` geöffnet und nach dem Merge der Branch nicht weiterverwendet. Bisher sind so 12 Pull Requests entstanden.
+- Ist eine Story fertig, wird ein **Pull Request** auf `main` geöffnet und nach dem Merge der Branch nicht weiterverwendet.
 - Jede Person arbeitet an den Stories aus der Tabelle unter «Team und Beiträge», dadurch gibt es kaum Konflikte zwischen den Branches.
 - Commit-Nachrichten beschreiben kurz, was geändert wurde, z. B. «add saving in csv».
 - Vor dem Merge wird das Programm von Hand mit den Akzeptanzkriterien der Story ausprobiert (Testfälle weiter unten).
