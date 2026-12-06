@@ -34,6 +34,16 @@ Alle Preise sind in Schweizer Franken (CHF) und gelten pro Stück. Die Beispiele
 | Reis | 5 | 2 | 2 | 2.40 | Migros |
 | Kaffee | 1 | 1 | 1 | 6.90 | Migros |
 
+#### Bewusste Änderungen gegenüber den ursprünglichen User Stories
+
+Aufgrund der Anmerkungen im Coaching haben wir einige Anforderungen der ursprünglichen User Stories bewusst abgeändert. Die Akzeptanzkriterien unten beschreiben den **aktuellen** Stand. Die Abweichungen sind hier festgehalten, damit sie nachvollziehbar sind:
+
+| Story | Ursprüngliche Anforderung | Aktueller Stand | Grund |
+|-------|---------------------------|-----------------|-------|
+| 5.2 CSV importieren | Spalten `name;menge;mindestmenge;nachkaufmenge;preis;bezugsort` | Spalten `name;quantity;min_quantity;refill_quantity;price;store`. Eine Datei mit den deutschen Spaltennamen wird mit einer Fehlermeldung abgelehnt. | Einheitliche Sprachregel: Alles im Code ist englisch, nur was die Benutzerin oder der Benutzer sieht, ist deutsch (siehe «Code-Standards»). Das gilt auch für CSV-Spalten. |
+| 5.0 Hauptmenü | Ein Hauptmenü mit den festen Punkten 1 bis 10 und 0 zum Beenden | Nach dem Start wählt man eine Rolle (Haushaltsmitglied, Einkäufer/in, Haushaltsverwalter/in). Jede Rolle sieht nur ihre Menüpunkte, die Nummern sind pro Rolle fortlaufend. Dazu kommen `r` (Rolle wechseln) und `0` (Beenden). Alle Funktionen der Stories sind weiterhin erreichbar. | Das Menü soll zu den Rollen der Analyse passen: Jede Person sieht nur, was zu ihren User Stories gehört (siehe «Rollen im Programm»). |
+| 3.2 Auffüllen / löschen | Bei jeder anderen Antwort als `j` bleibt das Produkt erhalten | Nur `j`/`ja` und `n`/`nein` werden akzeptiert, sonst wird erneut gefragt. | Genaueres Prüfen der Eingaben (Story 5.3): Ein Tippfehler soll nicht wie eine bewusste Ablehnung behandelt werden. |
+
 #### 1 Einkaufsliste
 
 ##### 1.1 Einkaufsliste anzeigen
