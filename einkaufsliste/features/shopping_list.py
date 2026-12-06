@@ -1,7 +1,11 @@
 """Show, complete and export the shopping list (Stories 1.1-1.3)."""
 
 from einkaufsliste.storage import DATA_DIR
-from einkaufsliste.utils.validation import is_cancel, is_whole_number
+from einkaufsliste.utils.validation import (
+    MAX_QUANTITY,
+    is_cancel,
+    is_whole_number,
+)
 
 SHOPPING_FILE = DATA_DIR / "einkaufsliste.txt"
 NOTHING_TO_BUY = "Nichts nachzukaufen."
@@ -105,6 +109,20 @@ def parse_selection(text, count):
     return numbers
 
 
+def find_too_full(items, numbers):
+    """Return messages for chosen items that would exceed MAX_QUANTITY."""
+    messages = []
+    for number in sorted(numbers):
+        product = items[number - 1]
+        new_quantity = product["quantity"] + product["refill_quantity"]
+        if new_quantity > MAX_QUANTITY:
+            messages.append(
+                f"{product['name']}: Die Menge würde {new_quantity} "
+                f"betragen (Maximum {MAX_QUANTITY})."
+            )
+    return messages
+
+
 def complete_purchase(products):
     """Refill the bought products in one step (Story 1.2)."""
     items = get_shopping_items(products)
@@ -126,6 +144,14 @@ def complete_purchase(products):
             numbers = parse_selection(text, len(items))
         except ValueError as error:
             print(error)
+            continue
+        # Check everything before the first change, so nothing is
+        # changed if only one of the chosen products does not fit.
+        problems = find_too_full(items, numbers)
+        if problems:
+            for message in problems:
+                print(message)
+            print("Es wurde nichts geändert. Bitte neu auswählen.")
             continue
         break
 

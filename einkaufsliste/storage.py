@@ -138,7 +138,8 @@ def load_stock():
             "Start mit leerem Bestand."
         )
         demo = DEMO_FILE.relative_to(PROJECT_DIR).as_posix()
-        print(f"Tipp: Beispieldaten mit Menüpunkt 10 importieren: {demo}")
+        print("Tipp: Beispieldaten als Haushaltsverwalter/in "
+              f"importieren: {demo}")
         return []
     except (HeaderError, OSError, UnicodeDecodeError, csv.Error) as error:
         print_read_error(STOCK_FILE, error)
@@ -216,5 +217,9 @@ def import_csv(products):
         print_read_error(path, error)
         return
 
+    if not new_products and skipped == 0:
+        # Empty file or only the header line.
+        print("Die Datei enthält keine Produkte.")
+        return
     products.extend(new_products)
     print(f"{len(new_products)} importiert, {skipped} übersprungen")

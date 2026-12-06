@@ -2,9 +2,11 @@
 
 from einkaufsliste.storage import find_product
 from einkaufsliste.utils.validation import (
+    MAX_QUANTITY,
     ask_int,
     ask_price,
     ask_text,
+    ask_yes_no,
     is_cancel,
 )
 
@@ -187,15 +189,27 @@ def refill_or_delete_product(products):
         return
 
     if action == "1":
-        amount = ask_int("Aufgefüllte Menge (x = Abbrechen): ", "Menge", 1)
+        # The total stock may not exceed MAX_QUANTITY either, otherwise
+        # the saved file would contain a quantity that cannot be loaded.
+        free_space = MAX_QUANTITY - product["quantity"]
+        if free_space < 1:
+            print(f"Von {product['name']} sind schon {MAX_QUANTITY} "
+                  "vorhanden (Maximum).")
+            return
+        amount = ask_int(
+            f"Aufgefüllte Menge (höchstens {free_space}, "
+            "x = Abbrechen): ",
+            "Aufgefüllte Menge",
+            1,
+            free_space,
+        )
         if amount is None:
             return
         product["quantity"] += amount
         print(f"{product['name']}: neue Menge {product['quantity']}.")
     else:
         question = f"{product['name']} wirklich löschen? j/n: "
-        answer = input(question).strip().lower()
-        if answer == "j":
+        if ask_yes_no(question):
             products.remove(product)
             print(f"{product['name']} wurde gelöscht.")
         else:

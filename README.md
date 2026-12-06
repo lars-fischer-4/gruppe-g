@@ -14,7 +14,7 @@ Ein Haushaltsmitglied nimmt am Morgen die letzten zwei Packungen Milch aus dem K
 
 ### 👤 Rollen
 
-Die Stories unterscheiden drei Rollen. Eine Person kann mehrere Rollen haben.
+Die Stories unterscheiden drei Rollen. Eine Person kann mehrere Rollen haben. Im Programm wählt man die Rolle nach dem Start (siehe «Rollen im Programm» unten).
 
 | Rolle | Beschreibung |
 |-------|--------------|
@@ -142,7 +142,7 @@ Alle Preise sind in Schweizer Franken (CHF) und gelten pro Stück. Die Beispiele
 - Liegt die Menge danach nicht mehr unter der Mindestmenge, verschwindet das Produkt von der Einkaufsliste.
 - Eine ungültige Menge wie 0, -2 oder abc wird abgelehnt und es wird erneut gefragt.
 - Vor dem Löschen erscheint eine Sicherheitsabfrage, z. B. Brot wirklich löschen? j/n.
-- Bei der Antwort j wird das Produkt gelöscht und steht auch nicht mehr auf der Einkaufsliste. Bei jeder anderen Antwort bleibt es erhalten.
+- Bei der Antwort j wird das Produkt gelöscht und steht auch nicht mehr auf der Einkaufsliste. Bei n bleibt es erhalten. Bei jeder anderen Antwort wird erneut gefragt.
 - Eine ungültige Produktnummer wie 0 wird mit einer Meldung abgelehnt und es wird erneut gefragt.
 
 ##### 3.3 Neues Produkt hinzufügen
@@ -219,11 +219,11 @@ Die Stories 4.1 bis 4.3 haben denselben Ablauf zum Auswählen:
 
 **Akzeptanzkriterien**
 
-- Nach dem Laden der Daten (5.1) erscheint das Hauptmenü mit diesen Punkten: 1 Bestand anzeigen, 2 Bestand durchsuchen, 3 Neues Produkt hinzufügen, 4 Produkt verbrauchen, 5 Produkt auffüllen / löschen, 6 Produkt bearbeiten, 7 Einkaufsliste anzeigen, 8 Einkauf abschliessen, 9 Einkaufsliste exportieren, 10 CSV importieren, 0 Beenden.
-- Die Eingabe einer Nummer startet die entsprechende Funktion. Die Eingabe 7 zeigt die Einkaufsliste wie in 1.1.
+- Nach dem Laden der Daten (5.1) wählt man die Rolle (Haushaltsmitglied, Einkäufer/in, Haushaltsverwalter/in). Danach erscheint das Hauptmenü dieser Rolle mit den Funktionen, die zur Rolle gehören (Tabelle «Rollen im Programm»), mit «r Rolle wechseln» und «0 Beenden».
+- Die Eingabe einer Nummer startet die entsprechende Funktion. Die Nummern sind pro Rolle fortlaufend (1, 2, 3, …).
 - Nach jeder Funktion erscheint das Hauptmenü erneut.
 - Leerzeichen vor und nach der Eingabe werden ignoriert. « 7 » funktioniert wie «7».
-- Eine ungültige Auswahl wie 11, -1, abc oder eine leere Eingabe wird mit «Ungültige Auswahl.» abgelehnt und das Menü erscheint erneut.
+- Eine ungültige Auswahl wie 99, -1, abc oder eine leere Eingabe wird mit «Ungültige Auswahl.» abgelehnt und das Menü erscheint erneut.
 - Die Eingabe 0 beendet das Programm wie in 5.4.
 
 ##### 5.1 Daten beim Start laden
@@ -312,12 +312,13 @@ Alle Eingaben werden geprüft (Story 5.3). Bei einer ungültigen Eingabe erschei
 | Menge | ganze Zahl von 0 bis 9999, z. B. `7`, `0` | `-3`, `2.5`, `+7`, `abc`, `10000` |
 | Mindestmenge, Nachkaufmenge | ganze Zahl ab 1, z. B. `8` | `0` |
 | Verbrauch | ganze Zahl von 1 bis zur vorhandenen Menge | `0`, `-1`, mehr als vorhanden |
-| Auffüllen | ganze Zahl ab 1 | `0`, `-1` |
+| Auffüllen | ganze Zahl ab 1, die Gesamtmenge darf 9999 nicht übersteigen (9990 + 9 geht, + 10 nicht) | `0`, `-1`, zu viel |
 | Preis | Zahl von 0 bis 9999.99 mit Punkt, höchstens 2 Nachkommastellen, z. B. `1.75`, `0` | `-1.50`, `1,75`, `1.999`, `1e2`, `gratis` |
 | Name, Bezugsort | nicht leer, höchstens 40 Zeichen, kein `;`, keine Steuerzeichen | leere Eingabe, `Milch;Brot` |
 | Produktnummer | Nummer aus der angezeigten Tabelle | `0`, zu hohe Nummer |
 | Einkauf abschliessen | `alle` oder Nummern mit Komma, z. B. `1,3` | `0`, `1,,3`, `abc`, leere Eingabe |
-| Hauptmenü | `0` bis `10` | `11`, `abc` |
+| Rollenwahl, Hauptmenü | eine angezeigte Nummer, `r`, `0` | `99`, `abc`, leere Eingabe |
+| Ja/Nein-Fragen (Löschen, Beenden) | `j`, `ja`, `n`, `nein` (Gross-/Kleinschreibung egal) | `abc`, leere Eingabe: es wird erneut gefragt |
 
 Die Prüfungen sind in `einkaufsliste/utils/validation.py` zusammengefasst. Eine `check_*`-Funktion prüft einen Text und löst bei einem Fehler einen `ValueError` mit dem Grund aus:
 
@@ -358,7 +359,7 @@ Dieselben `check_*`-Funktionen werden auch beim Laden von `bestand.csv` und beim
 ### 3. Dateiverarbeitung
 
 - **Ein- und Ausgabedatei:** `data/bestand.csv` enthält alle Produkte. Sie wird beim Start gelesen (5.1) und beim Beenden geschrieben (5.4). Diese Datei ist lokal und wird nicht ins Repository übernommen (`.gitignore`).
-- **Beispieldaten:** `data/beispiel_bestand.csv` enthält die fünf Demo-Produkte. Beim ersten Start gibt es noch keine `bestand.csv`; die Beispieldaten werden über Menüpunkt 10 importiert.
+- **Beispieldaten:** `data/beispiel_bestand.csv` enthält die fünf Demo-Produkte. Beim ersten Start gibt es noch keine `bestand.csv`; die Beispieldaten werden als Haushaltsverwalter/in über «CSV importieren» geladen.
   ```
   name;quantity;min_quantity;refill_quantity;price;store
   Milch;2;3;6;1.75;Migros
@@ -407,8 +408,8 @@ Rolle, aus welchem Ordner du `main.py` startest.
 |-------|----------------------------------------|----------------|
 | `data/beispiel_bestand.csv` | Wird nie vom Programm verändert. Sie enthält die fünf Demo-Produkte. | ja |
 | `data/bestand.csv` | Wird beim **Beenden** (Menüpunkt 0, auch bei Ctrl+C) angelegt oder überschrieben. Beim nächsten Start wird sie gelesen. Beim allerersten Start gibt es sie noch nicht, das Programm startet dann mit leerem Bestand. | nein (`.gitignore`) |
-| `data/einkaufsliste.txt` | Wird bei **Menüpunkt 9** (Einkaufsliste exportieren) angelegt. Eine bestehende Datei wird ersetzt. Ist nichts nachzukaufen, wird keine Datei geschrieben. | nein (`.gitignore`) |
-| CSV-Datei für den Import | Wird nur gelesen (Menüpunkt 10) und nie verändert. Sie kann irgendwo liegen. Ein relativer Pfad wird zuerst im aktuellen Ordner, dann im Projektordner gesucht, z. B. `data/beispiel_bestand.csv`. | beliebig |
+| `data/einkaufsliste.txt` | Wird bei **«Einkaufsliste exportieren»** (Rolle Einkäufer/in) angelegt. Eine bestehende Datei wird ersetzt. Ist nichts nachzukaufen, wird keine Datei geschrieben. | nein (`.gitignore`) |
+| CSV-Datei für den Import | Wird nur gelesen («CSV importieren») und nie verändert. Sie kann irgendwo liegen. Ein relativer Pfad wird zuerst im aktuellen Ordner, dann im Projektordner gesucht, z. B. `data/beispiel_bestand.csv`. | beliebig |
 
 Das heisst: Änderungen am Bestand gehen erst in `data/bestand.csv`, wenn das
 Programm über Menüpunkt 0 beendet wird. Ein einmal erzeugtes
@@ -431,7 +432,8 @@ gruppe-g/
 ├── einkaufsliste/           # Paket mit allen Modulen (jeder Ordner hat eine __init__.py)
 │   ├── __init__.py
 │   ├── app.py               # Programmablauf: laden, Menü, speichern (5.1, 5.4)
-│   ├── menu.py              # Hauptmenü und Beenden mit Speichern (5.0, 5.4)
+│   ├── roles.py             # Rollenwahl beim Start
+│   ├── menu.py              # Hauptmenü pro Rolle und Beenden mit Speichern (5.0, 5.4)
 │   ├── storage.py           # CSV laden/speichern/importieren (5.1, 5.2, 5.4)
 │   ├── features/            # ein Modul pro Funktionsbereich
 │   │   ├── __init__.py
@@ -458,7 +460,7 @@ Jedes Modul hat eine klar abgegrenzte Aufgabe: `features/` enthält die Funktion
 main.py
   └─ app.run()
        1. storage.load_stock()      bestand.csv lesen (5.1)
-       2. menu.run_menu(products)   Hauptmenü, bis «0 Beenden» gewählt wird (5.0)
+       2. menu.run_menu(products)   Rolle wählen, Hauptmenü der Rolle, bis «0 Beenden» gewählt wird (5.0)
             └─ ruft je nach Eingabe eine Funktion aus features/ oder storage.py auf
        3. storage.save_stock()      beim Beenden speichern (5.4)
 ```
@@ -472,7 +474,22 @@ app ──► menu ──► features (stock, shopping_list) ──► storage �
 - `utils/validation.py` kennt nur sich selbst und kann überall verwendet werden.
 - `storage.py` kennt den Dateiaufbau (Spalten, Pfade) und nutzt die Validierung zum Prüfen jeder Zeile.
 - `features/` enthält die Logik der User Stories. Jede Funktion bekommt die Produktliste als Parameter, es gibt keine globalen Variablen für den Bestand.
-- `menu.py` verbindet Menünummern mit Funktionen über die Liste `MENU_ITEMS`. Ein neuer Menüpunkt braucht dort nur eine neue Zeile.
+- `menu.py` verbindet Menüpunkte mit Funktionen und erlaubten Rollen über die Liste `MENU_ITEMS`. Die Nummern werden pro Rolle automatisch vergeben. Ein neuer Menüpunkt braucht dort nur eine neue Zeile.
+- `roles.py` fragt beim Start nach der Rolle.
+
+### Rollen im Programm
+
+Nach dem Start wählt man eine Rolle. Jede Rolle sieht nur die Funktionen, die zu ihren User Stories gehören. Mit `r` wechselt man die Rolle, ohne das Programm zu beenden. Es gibt keine Passwörter: Die Rolle dient der Übersicht, nicht der Sicherheit.
+
+| Funktion | Haushaltsmitglied | Einkäufer/in | Haushaltsverwalter/in |
+|----------|:-:|:-:|:-:|
+| Bestand anzeigen und durchsuchen (2.1, 2.2) | ✅ | ✅ | ✅ |
+| Produkt verbrauchen (3.1) | ✅ | | |
+| Einkaufsliste anzeigen (1.1) | | ✅ | ✅ |
+| Einkauf abschliessen (1.2) | | ✅ | |
+| Einkaufsliste exportieren (1.3) | | ✅ | |
+| Neues Produkt, auffüllen/löschen, bearbeiten (3.2, 3.3, 4.x) | | | ✅ |
+| CSV importieren (5.2) | | | ✅ |
 
 ### Datenstruktur
 
@@ -491,7 +508,7 @@ products = [
 | `quantity` | `int` | Menge: aktuell vorhandene Menge (ab 0) |
 | `min_quantity` | `int` | Mindestmenge: unter diesem Wert kommt das Produkt auf die Einkaufsliste (ab 1) |
 | `refill_quantity` | `int` | Nachkaufmenge: Menge, die pro Einkauf gekauft wird (ab 1) |
-| `price` | `float` | Preis: Stückpreis in CHF, höchstens 2 Nachkommastellen |
+| `price` | `float` | Preis: Stückpreis in CHF, höchstens 2 Nachkommastellen. Beträge werden auf 2 Stellen gerundet. `float` genügt hier, weil alle Preise höchstens 2 Nachkommastellen haben und die Summen klein sind (`Decimal` wäre für grosse Beträge genauer) |
 | `store` | `str` | Bezugsort: Laden, in dem das Produkt gekauft wird |
 
 Die Einkaufsliste wird nicht gespeichert, sondern jedes Mal aus dem Bestand berechnet (`quantity < min_quantity`). So ist sie immer aktuell.
@@ -504,7 +521,7 @@ Die Einkaufsliste wird nicht gespeichert, sondern jedes Mal aus dem Bestand bere
    ```bash
    python3 main.py
    ```
-4. Beim ersten Start Menüpunkt **10** wählen und `data/beispiel_bestand.csv` eingeben, um die Beispieldaten zu laden.
+4. Beim ersten Start die Rolle **3 Haushaltsverwalter/in** wählen, dort «CSV importieren» wählen und `data/beispiel_bestand.csv` eingeben, um die Beispieldaten zu laden.
 
 ### Verwendete Bibliotheken
 
@@ -533,6 +550,11 @@ Diese Fälle haben wir vor der Abgabe von Hand geprüft:
 | Preis | `1.999`, `1e2`, `1,75`, `-1` und `10000` werden abgelehnt. |
 | Ganze Zahlen | `+7`, `1_000`, `2.5` und `²` werden abgelehnt. |
 | CSV-Import | Gültige Zeilen werden importiert, ungültige und doppelte gezählt und übersprungen. |
+| Rolle wählen | Jede Rolle sieht nur ihre Menüpunkte. Eine ungültige Rollenwahl wird abgelehnt. |
+| Auffüllen über 9999 | Menge 9990: Auffüllen mit 9 geht, mit 10 wird abgelehnt. |
+| Einkauf über 9999 | Passt ein gewähltes Produkt nicht, wird nichts geändert und neu gefragt. |
+| Ja/Nein-Frage mit `ja`, `abc`, leer | `ja` gilt als Ja, sonst wird erneut gefragt. |
+| Leere CSV-Datei | Beim Start: leerer Bestand. Beim Import: «Die Datei enthält keine Produkte.» |
 | Speichern und Neustart | Änderung bleibt nach Menüpunkt 0 und Neustart erhalten. |
 | Speicherfehler | Bei schreibgeschützter `bestand.csv` fragt das Programm «Trotzdem beenden? j/n», bei `n` läuft das Menü weiter. |
 | Abbruch mit Ctrl+C | Der Bestand wird trotzdem gespeichert. |
