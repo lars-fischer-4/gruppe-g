@@ -572,7 +572,7 @@ Diese Fälle haben wir vor der Abgabe von Hand geprüft:
 
 ### Code-Standards
 
-- **Docstring bei jeder Funktion und jedem Modul:** Eine Zeile sagt, was die Funktion macht und was sie zurückgibt, z. B. `"""Return text as a price from 0 to MAX_PRICE with max. 2 decimals."""`. Bei Funktionen mit Sonderfällen folgt eine kurze Erklärung. Die Docstrings verweisen auf die Story, z. B. `(Story 5.4)`. Aktuell haben alle 40 Funktionen und Klassen einen Docstring.
+- **Docstring bei jeder Funktion und jedem Modul:** Eine Zeile sagt, was die Funktion macht und was sie zurückgibt, z. B. `"""Return text as a price from 0 to MAX_PRICE with max. 2 decimals."""`. Bei Funktionen mit Sonderfällen folgt eine kurze Erklärung. Die Docstrings verweisen auf die Story, z. B. `(Story 5.4)`. Aktuell haben alle 46 Funktionen und Klassen einen Docstring.
 - **Dokumentation mit `pydoc`:** Weil jede Funktion einen Docstring hat, kann die Dokumentation direkt angezeigt oder als HTML erzeugt werden:
   ```bash
   python3 -m pydoc einkaufsliste.utils.validation   # ein Modul im Terminal anzeigen
