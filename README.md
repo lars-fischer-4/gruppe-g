@@ -319,7 +319,7 @@ Alle Eingaben werden geprüft (Story 5.3). Bei einer ungültigen Eingabe erschei
 | Einkauf abschliessen | `alle` oder Nummern mit Komma, z. B. `1,3` | `0`, `1,,3`, `abc`, leere Eingabe |
 | Hauptmenü | `0` bis `10` | `11`, `abc` |
 
-Die Prüfungen sind in `einkaufsliste/validation.py` zusammengefasst. Eine `check_*`-Funktion prüft einen Text und löst bei einem Fehler einen `ValueError` mit dem Grund aus:
+Die Prüfungen sind in `einkaufsliste/utils/validation.py` zusammengefasst. Eine `check_*`-Funktion prüft einen Text und löst bei einem Fehler einen `ValueError` mit dem Grund aus:
 
 ```python
 def check_int(text, label, minimum, maximum=MAX_QUANTITY):
