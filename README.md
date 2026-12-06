@@ -599,6 +599,8 @@ Gemäss den Projektrichtlinien setzen wir KI nur unterstützend ein:
 - beim Erfassen und Formulieren der Kommentare und Docstrings
 - beim Überprüfen der Codestandards: Der Code wurde mit KI-Unterstützung gegen die PEP-8-Regeln geprüft.
 
+Den Programmcode schreiben wir selbst. Wir verstehen den Code und können ihn erklären.
+
 ## 📝 Lizenz
 
 Dieses Projekt ist ausschliesslich für **Lehrzwecke** im Modul Grundlagen Programmieren entstanden.
